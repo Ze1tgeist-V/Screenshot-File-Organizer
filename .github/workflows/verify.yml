@@ -1,0 +1,50 @@
+name: Release checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify.yml'
+      - 'tests/RecycleTest.cs'
+      - 'tests/VerifyPackage.ps1'
+      - 'Recycle.cs'
+      - 'LibraryScan.cs'
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.repository == 'Ze1tgeist-V/Screenshot-File-Organizer'
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Download the latest published Windows release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = gh release view --json tagName --jq .tagName
+          if ($LASTEXITCODE -or $tag -notmatch '^v\d+\.\d+\.\d+$') { throw 'Missing or unexpected release tag' }
+          gh release download $tag --pattern ConvergenceFileOrganizer.exe --pattern SHA256SUMS.txt --dir "$env:RUNNER_TEMP/package"
+          if ($LASTEXITCODE) { throw 'Release download failed' }
+          "PACKAGE_VERSION=$($tag.Substring(1))" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify the downloaded EXE and checksum
+        shell: pwsh
+        run: ./tests/VerifyPackage.ps1 -Folder "$env:RUNNER_TEMP/package" -Version $env:PACKAGE_VERSION
+
+  recycle:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Recycle and restore a duplicate and an empty folder
+        shell: pwsh
+        run: |
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'Expected a disposable GitHub runner' }
+          ./build.ps1 -RecycleTest

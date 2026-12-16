@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with the organizer.
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented file names and sample data. Remove private paths and personal information. See SECURITY.md for private reports."
+  - type: input
+    id: version
+    attributes:
+      label: App version and Windows version
+      placeholder: 3.0.1, Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Screenshots
+        - Downloads
+        - Documents
+        - Duplicates
+        - Search and stats
+        - History and undo
+        - Rules, presets or Watch
+        - Interface and startup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include selected checkboxes, the file type and whether you chose Preview or Run.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true

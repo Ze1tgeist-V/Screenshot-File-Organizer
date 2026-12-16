@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation, recovery and troubleshooting
+    url: https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/blob/main/SUPPORT.md
+    about: Check the download, recover a file or troubleshoot a skipped folder.
+  - name: Security and privacy
+    url: https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/blob/main/SECURITY.md
+    about: Learn how to report a security concern privately.

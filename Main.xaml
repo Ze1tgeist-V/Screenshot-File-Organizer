@@ -1,0 +1,446 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Convergence File Organizer" Width="888" Height="830" MinWidth="530" MinHeight="395" WindowStartupLocation="CenterScreen" Topmost="True"
+ WindowStyle="None" ResizeMode="CanResize" Background="#19181F" Foreground="#FAF7F3" FontFamily="Segoe UI" FontSize="14"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="30" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Window.Resources>
+  <SolidColorBrush x:Key="Muted" Color="#B6B2C0"/>
+  <SolidColorBrush x:Key="Peach" Color="#FFB598"/>
+  <LinearGradientBrush x:Key="Sun" StartPoint="0,0" EndPoint="1,0.55">
+   <GradientStop Color="#FFD09C" Offset="0"/><GradientStop Color="#FFB498" Offset=".58"/><GradientStop Color="#FFA89C" Offset="1"/>
+  </LinearGradientBrush>
+  <Style x:Key="Heading" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="Segoe UI Semibold"/><Setter Property="FontSize" Value="31"/>
+  </Style>
+  <Style x:Key="Small" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="{StaticResource Muted}"/>
+  </Style>
+  <Style TargetType="ToolTip">
+   <Setter Property="Background" Value="#312F3A"/><Setter Property="Foreground" Value="#FAF7F3"/>
+   <Setter Property="BorderBrush" Value="#534D5D"/><Setter Property="Padding" Value="9,5"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="MinHeight" Value="38"/><Setter Property="Background" Value="#302F39"/><Setter Property="BorderBrush" Value="#464450"/>
+   <Setter Property="FontFamily" Value="Segoe UI Semibold"/><Setter Property="Foreground" Value="#F9F5F2"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="16,5"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid>
+      <Border x:Name="Box" CornerRadius="10" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+      <Border x:Name="Hover" CornerRadius="10" Background="White" Opacity="0"/>
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Opacity" Value=".085"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Background" Value="Black"/><Setter TargetName="Hover" Property="Opacity" Value=".13"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".43"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Primary" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="#291B1C"/><Setter Property="Background" Value="{StaticResource Sun}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style TargetType="Button" x:Key="Flat" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="MinHeight" Value="0"/><Setter Property="Padding" Value="5,2"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#C9C5D3"/><Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="38"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border x:Name="Tab" Background="Transparent" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#312F39"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="#665051"/><Setter TargetName="Tab" Property="Background" Value="#413336"/><Setter Property="Foreground" Value="#FFC1A3"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="{StaticResource Peach}"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#F8F5F2"/><Setter Property="FontSize" Value="18"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <DockPanel Background="Transparent">
+     <Border x:Name="Check" Width="26" Height="26" CornerRadius="7" BorderThickness="1.5" Background="#1B1A21" BorderBrush="#84818D" VerticalAlignment="Center">
+      <Path x:Name="Tick" Data="M0,6 L5,11 14,1" Stroke="#292028" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+     </Border>
+     <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Background" Value="{StaticResource Sun}"/><Setter TargetName="Check" Property="BorderBrush" Value="{StaticResource Peach}"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Check" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Check" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Foreground" Value="#F9F6F3"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border x:Name="Entry" Background="Transparent" CornerRadius="6" Padding="11,9"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource Peach}"/></Trigger>
+     <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Entry" Property="Background" Value="#494553"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Height" Value="42"/><Setter Property="Width" Value="180"/><Setter Property="Foreground" Value="#F8F5F2"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalAlignment" Value="Right"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <Border x:Name="Field" CornerRadius="9" Background="#1D1C24" BorderThickness="1" BorderBrush="#484552"/>
+     <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" Margin="14,0,32,0" VerticalAlignment="Center"/>
+     <Path Data="M0,0 L5,5 10,0" Stroke="#D3CFDC" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Right" Margin="0,0,15,0" VerticalAlignment="Center"/>
+     <ToggleButton ClickMode="Press" Focusable="False" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False" PopupAnimation="Fade">
+      <Border Margin="0,3" MinWidth="{Binding ActualWidth,ElementName=Field}" Padding="4" Background="#2A2833" BorderBrush="#524D5D" BorderThickness="1" CornerRadius="10">
+       <ScrollViewer MaxHeight="280"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+      </Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#897F8B"/></Trigger>
+     <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="{StaticResource Peach}"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#F6F3EF"/><Setter Property="CaretBrush" Value="#FFC1A3"/>
+   <Setter Property="Background" Value="#1C1B23"/><Setter Property="BorderBrush" Value="#44414E"/>
+   <Setter Property="Padding" Value="8,4"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="SelectionBrush" Value="#AE7369"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+     <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Peach}"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="12"/><Setter Property="MinHeight" Value="20"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="2">
+     <Track.DecreaseRepeatButton>
+      <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+     </Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb Background="#615D6C">
+      <Thumb.Template><ControlTemplate TargetType="Thumb"><Border x:Name="Handle" Background="{TemplateBinding Background}" CornerRadius="4"/>
+       <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Handle" Property="Background" Value="#9994A7"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Thumb.Template>
+     </Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton>
+      <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+     </Track.IncreaseRepeatButton>
+    </Track>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ListBox">
+   <Setter Property="Background" Value="#212028"/><Setter Property="Foreground" Value="#F9F7F4"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+   <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ListBoxItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+     <Border x:Name="Row" Padding="12,10" BorderBrush="#373540" BorderThickness="0,0,0,1" Background="Transparent"><ContentPresenter/></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#2B2933"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#463842"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+   </Style></Setter.Value></Setter>
+  </Style>
+  <Viewbox x:Key="Mark" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+   <Canvas Width="64" Height="64">
+    <Path Fill="#C299ED" Data="M19 12 L52 7 Q57 6 57 11 V28 H19 Z"/>
+    <Path Fill="#361331" Stroke="#6E4269" StrokeThickness="1" Data="M4 21 V12 Q4 6 10 6 H22 Q25 6 27 9 L30 14 H55 Q62 14 62 22 V51 Q62 59 54 59 H10 Q2 59 2 51 V25 Q2 22 4 21Z"/>
+    <Rectangle Width="54" Height="39" Canvas.Left="5" Canvas.Top="17" RadiusX="5" RadiusY="5">
+     <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint=".18,1">
+      <GradientStop Color="#FFB084"/><GradientStop Color="#FF886E" Offset=".42"/><GradientStop Color="#F45483" Offset="1"/>
+     </LinearGradientBrush></Rectangle.Fill>
+    </Rectangle>
+    <Ellipse Width="10" Height="10" Canvas.Left="36" Canvas.Top="24" Fill="#FFF4C8"/>
+    <Path Fill="#66234F" Data="M6 54 L19 40 Q22 37 25 40 L43 56 H10 Q7 56 6 54Z"/>
+    <Path Fill="#361331" Data="M17 56 L36 37 Q39 34 42 37 L58 54 Q57 56 54 56 Z"/>
+    <Path Stroke="#FFF6DF" StrokeThickness="2.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M10 28 V22 H16 M48 22 H54 V28 M10 45 V51 H16 M48 51 H54 V45"/>
+   </Canvas>
+  </Viewbox>
+
+  <DrawingImage x:Key="Brand"><DrawingImage.Drawing>
+    <DrawingGroup>
+     <GeometryDrawing Brush="#ED6E97" Geometry="M32,2 A30,30 0 1 1 31.99,2Z"/>
+     <GeometryDrawing Brush="#FFC164" Geometry="M32 2a30 30 0 0 1 28 40A30 30 0 0 0 15 11 30 30 0 0 1 32 2"/>
+     <GeometryDrawing Brush="#72D5CC" Geometry="M4 22a30 30 0 0 0 48 34 30 30 0 0 1-43-26Z"/>
+     <GeometryDrawing Brush="#15131A" Geometry="M32,9 A23,23 0 1 1 31.99,9Z"/>
+     <!-- Match the higher eye line and compact smile of the website mascot. -->
+     <GeometryDrawing Brush="#FFF4DF" Geometry="M25.3,27 A2.25,2.25 0 1 1 25.29,27Z M38.7,27 A2.25,2.25 0 1 1 38.69,27Z"/>
+     <GeometryDrawing Geometry="M29.5,33.5 V34 A2.5,2.5 0 0 0 34.5,34 V33.5"><GeometryDrawing.Pen><Pen Brush="#FFF4DF" Thickness="1.85" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage.Drawing></DrawingImage>
+ </Window.Resources>
+ <Border BorderBrush="#3B3944" BorderThickness="1" Background="#19181F" x:Name="Outer">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition/></Grid.RowDefinitions>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="5,3,0,0">
+   <Button x:Name="Pin" Width="40" Padding="0" Style="{StaticResource Flat}" WindowChrome.IsHitTestVisibleInChrome="True"
+           AutomationProperties.Name="Always on top" AutomationProperties.ItemStatus="On" ToolTip="Always on top is on. Click to unpin." Foreground="{StaticResource Peach}">
+    <Path x:Name="PinIcon" Data="M3 1 H13 M5 1 V7 L2 10 V11 H14 V10 L11 7 V1 M8 11 V16"
+          Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.55" StrokeLineJoin="Round"
+          StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin=".5,.5">
+     <Path.RenderTransform><RotateTransform x:Name="PinAngle" Angle="0"/></Path.RenderTransform>
+    </Path>
+   </Button>
+   <TextBlock x:Name="CompactTitle" Visibility="Collapsed" Text="Convergence Organizer" FontFamily="Segoe UI Semibold" Foreground="#D7D1DE" Margin="5,0,0,0" VerticalAlignment="Center"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" WindowChrome.IsHitTestVisibleInChrome="True" Margin="0,3,5,0">
+   <Button x:Name="Minimize" Style="{StaticResource Flat}" Width="40" AutomationProperties.Name="Minimize" ToolTip="Minimize"><Path Data="M0,0H11" Stroke="#D4D0DA" StrokeThickness="1.2"/></Button>
+   <Button x:Name="Maximize" Style="{StaticResource Flat}" Width="40" AutomationProperties.Name="Maximize" ToolTip="Maximize or restore"><Rectangle Width="10" Height="10" RadiusX="1" RadiusY="1" Stroke="#D4D0DA"/></Button>
+   <Button x:Name="CloseWindow" Style="{StaticResource Flat}" Width="40" AutomationProperties.Name="Close" ToolTip="Close"><Path Data="M0 0L10 10M0 10L10 0" Stroke="#D4D0DA" StrokeThickness="1.3"/></Button>
+  </StackPanel>
+  <Grid Grid.Row="1" x:Name="Body">
+   <Grid.LayoutTransform><ScaleTransform x:Name="UIScale"/></Grid.LayoutTransform>
+   <Grid.RowDefinitions><RowDefinition Height="0"/><RowDefinition/><RowDefinition Height="59"/></Grid.RowDefinitions>
+  <Grid Grid.Row="2" Margin="32,0" MaxWidth="960">
+   <Button x:Name="Website" Style="{StaticResource Flat}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-5,0,0,0" ToolTip="Visit convergence-development.com">
+    <StackPanel Orientation="Horizontal">
+     <Image Source="{StaticResource Brand}" Width="23" Height="23"/>
+     <TextBlock Text="Convergence Development" Margin="9,0,7,0" Foreground="#C6C0CE" FontSize="12.5" VerticalAlignment="Center"/>
+     <Path Data="M0,8 L8,0 M1,0 H8 V7" Stroke="#A09AAA" StrokeThickness="1.2" VerticalAlignment="Center"/>
+    </StackPanel>
+   </Button>
+   <Button x:Name="AboutButton" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-5,0" Style="{StaticResource Flat}" ToolTip="About Convergence Organizer and model credits">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Path Data="M3,6 V4 A4,4 0 0 1 11,4 V6 M2,6 H12 Q13,6 13,7 V14 H1 V7 Q1,6 2,6Z M7,9 V11" Stroke="#A49EAF" StrokeLineJoin="Round" StrokeThickness="1.35" VerticalAlignment="Center"/>
+    <TextBlock Text="Runs on this device" Foreground="#B4AEBF" FontSize="12.5" Margin="8,0,0,0"/>
+   </StackPanel>
+   </Button>
+  </Grid>
+  <ScrollViewer x:Name="Home" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid x:Name="HomeLayout" Margin="32,2,32,0" VerticalAlignment="Center" MaxWidth="960">
+    <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="65"/><RowDefinition Height="103"/><RowDefinition Height="204"/><RowDefinition Height="36"/><RowDefinition Height="53"/></Grid.RowDefinitions>
+    <StackPanel x:Name="Intro" VerticalAlignment="Center" Margin="0,0,0,14">
+     <TextBlock x:Name="HeadingText" Text="Screenshot Organizer" Style="{StaticResource Heading}" FontSize="32"/>
+     <TextBlock x:Name="Tagline" Text="Name and sort screenshots on this device." FontSize="15" Foreground="{StaticResource Muted}" Margin="0,7,0,0"/>
+    </StackPanel>
+    <Viewbox x:Name="Artwork" Height="124" Width="206" HorizontalAlignment="Right" Margin="0,-12,0,2" IsHitTestVisible="False">
+     <Canvas Width="206" Height="124">
+      <Ellipse Canvas.Left="30" Canvas.Top="-10" Width="185" Height="142"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#3A866073"/><GradientStop Color="#00866073" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+      <ContentControl Canvas.Left="65" Canvas.Top="1" Width="122" Height="122" Content="{StaticResource Mark}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+      <Path Fill="#FECE99" Data="M52,15 Q53,24 62,25 Q53,26 52,35 Q51,26 42,25 Q51,24 52,15 M191,88 Q192,95 199,96 Q192,97 191,104 Q190,97 183,96 Q190,95 191,88"/>
+      <Path Fill="#BAA1D0" Data="M194,22 Q195,27 200,28 Q195,29 194,34 Q193,29 188,28 Q193,27 194,22 M45,72 Q46,78 52,79 Q46,80 45,86 Q44,80 38,79 Q44,78 45,72"/>
+     </Canvas>
+    </Viewbox>
+    <Border Grid.Row="1" Background="#212029" CornerRadius="12" BorderThickness="1" BorderBrush="#383643" Padding="4" VerticalAlignment="Top">
+     <UniformGrid Columns="3">
+      <RadioButton x:Name="PhotosMode" GroupName="Mode" IsChecked="True" AutomationProperties.Name="Screenshots" ToolTip="Name and sort image files">
+       <StackPanel Orientation="Horizontal">
+        <Path Data="M1,2 H17 V15 H1 Z M1,13 L6,8 10,12 13,9 17,13 M12,6 H13" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,9,0" VerticalAlignment="Center"/>
+        <TextBlock Text="Screenshots"/>
+       </StackPanel>
+      </RadioButton>
+      <RadioButton x:Name="DownloadsMode" GroupName="Mode" AutomationProperties.Name="Downloads" ToolTip="Sort mixed file types in a folder">
+       <StackPanel Orientation="Horizontal">
+        <Path Data="M9,1 V11 M4,6 L9,11 14,6 M1,12 V16 H17 V12" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,9,0" VerticalAlignment="Center"/>
+        <TextBlock Text="Downloads"/>
+       </StackPanel>
+      </RadioButton>
+      <RadioButton x:Name="DocsMode" GroupName="Mode" AutomationProperties.Name="Documents" ToolTip="Sort document formats only">
+       <StackPanel Orientation="Horizontal">
+        <Path Data="M2,1 H10 L15,6 V17 H2 Z M10,1 V6 H15 M5,10 H12 M5,13 H10" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.5" StrokeLineJoin="Round" Margin="0,0,9,0" VerticalAlignment="Center"/>
+        <TextBlock Text="Documents"/>
+       </StackPanel>
+      </RadioButton>
+     </UniformGrid>
+    </Border>
+    <StackPanel Grid.Row="2">
+     <DockPanel Margin="1,0,1,10">
+      <TextBlock x:Name="FolderLabel" Text="Folder" FontFamily="Segoe UI Semibold" FontSize="15"/>
+      <CheckBox x:Name="IncludeSubfolders" Content="Include subfolders" FontSize="17" FontFamily="Segoe UI Semibold" Padding="11,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Include subfolders" ToolTip="Check files in every folder below this one. Organize by keeps each folder's files together.">
+       <CheckBox.LayoutTransform><ScaleTransform ScaleX=".8" ScaleY=".8"/></CheckBox.LayoutTransform>
+      </CheckBox>
+     </DockPanel>
+     <Grid Height="48">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="116"/></Grid.ColumnDefinitions>
+      <TextBox x:Name="Folder" Padding="44,8,12,8" BorderThickness="1" Background="#212029" AutomationProperties.Name="Source folder" ToolTip="Paste a path or drag a folder here"/>
+      <TextBlock x:Name="Hint" Text="Paste a path or drop a folder here" Foreground="#A6A1B2" IsHitTestVisible="False" Margin="45,0,0,0" VerticalAlignment="Center"/>
+      <Path Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" StrokeThickness="1.6" StrokeLineJoin="Round" Stroke="{StaticResource Peach}" Data="M1,4 Q1,2 3,2 H8 L11,5 H19 Q21,5 21,7 V16 Q21,18 19,18 H3 Q1,18 1,16Z M1,8 H21"/>
+      <Button Grid.Column="1" x:Name="Browse" Content="Browse" Margin="10,0,0,0"/>
+     </Grid>
+    </StackPanel>
+    <Border x:Name="Options" Grid.Row="3" CornerRadius="15" Background="#25242D" BorderBrush="#393742" BorderThickness="1" Padding="20,0">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition Height="37"/><RowDefinition Height="1"/><RowDefinition Height="82"/></Grid.RowDefinitions>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+      <CheckBox x:Name="AutoName" AutomationProperties.Name="Auto name" IsChecked="True" Padding="16,0,0,0">
+       <StackPanel><TextBlock Text="Auto name" FontFamily="Segoe UI Semibold"/><TextBlock x:Name="NameHint" Text="Use short labels like Chat or Settings." Margin="0,5,0,0" Style="{StaticResource Small}"/></StackPanel>
+      </CheckBox>
+      <ComboBox x:Name="Naming" Grid.Column="1" AutomationProperties.Name="Naming style" IsEnabled="{Binding IsChecked,ElementName=AutoName}"/>
+      <Grid x:Name="DateRow" Grid.Row="1" Margin="42,0,0,15">
+       <CheckBox x:Name="IncludeDate" FontSize="17" HorizontalAlignment="Left" Padding="12,0,8,0" Content="Include date" ToolTip="Use the capture or document date when available. Customize the format under Advanced.">
+        <CheckBox.LayoutTransform><ScaleTransform ScaleX=".8" ScaleY=".8"/></CheckBox.LayoutTransform>
+       </CheckBox>
+      </Grid>
+      <TextBlock Grid.Row="1" x:Name="ExampleCaption" Text="Example" VerticalAlignment="Center" Style="{StaticResource Small}" Margin="42,0,0,15"/>
+      <TextBlock x:Name="DateExample" Grid.Row="1" Grid.ColumnSpan="2" Margin="185,0,1,15" Foreground="{StaticResource Peach}" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
+      <Border Background="#403D49" Grid.Row="2" Grid.ColumnSpan="2"/>
+      <CheckBox x:Name="Organize" Grid.Row="3" AutomationProperties.Name="Organize by" IsChecked="False" Padding="16,0,0,0">
+       <StackPanel><TextBlock Text="Organize by" FontFamily="Segoe UI Semibold"/><TextBlock x:Name="GroupHint" Text="Create a folder for each month." Margin="0,5,0,0" Style="{StaticResource Small}"/></StackPanel>
+      </CheckBox>
+      <ComboBox x:Name="Grouping" Grid.Column="1" Grid.Row="3" AutomationProperties.Name="Organization method" IsEnabled="{Binding IsChecked,ElementName=Organize}"/>
+     </Grid>
+    </Border>
+    <UniformGrid Grid.Row="4" Rows="1" x:Name="Shortcuts" Margin="-4,2"/>
+    <TextBlock x:Name="Warning" Grid.Row="4" Background="#19181F" FontSize="13" Foreground="#FFB598" VerticalAlignment="Stretch" Padding="0,7,0,0" Cursor="Hand" TextTrimming="CharacterEllipsis">
+     <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+       <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+     </Style.Triggers></Style></TextBlock.Style>
+    </TextBlock>
+    <Grid Grid.Row="5">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="174"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Button x:Name="Review" Margin="0,0,12,0" FontSize="15" ToolTip="Review names and choose which files to change">
+      <StackPanel Orientation="Horizontal">
+       <Path Data="M1 9 Q11 -5 21 9 Q11 23 1 9Z M14 9 A3 3 0 1 1 8 9 A3 3 0 1 1 14 9" Stroke="#E5E0E9" StrokeThickness="1.5" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,9,0"/>
+       <TextBlock Text="Preview"/>
+      </StackPanel>
+     </Button>
+     <Button x:Name="Run" Grid.Column="1" Style="{StaticResource Primary}" ToolTip="Apply changes now. You can undo them in the report.">
+      <StackPanel Orientation="Horizontal">
+       <Path Data="M1 1 L13 8 1 15Z" Fill="#2B1E22" Stroke="#2B1E22" StrokeThickness="1.5" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,1,10,0"/>
+       <TextBlock Text="Run" FontSize="17"/>
+      </StackPanel>
+     </Button>
+    </Grid>
+   </Grid>
+  </ScrollViewer>
+  <Grid x:Name="Progress" Grid.Row="1" Margin="44,0" MaxWidth="650" Visibility="Collapsed">
+   <StackPanel VerticalAlignment="Center">
+    <Image Source="{StaticResource Brand}" Height="55" Width="55" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+    <TextBlock x:Name="Stage" Style="{StaticResource Heading}" Text="Finding screenshots"/>
+    <TextBlock x:Name="CurrentFile" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,10,0,27"/>
+    <Grid Height="10">
+     <Border Background="#34313C" CornerRadius="5"/>
+     <Border x:Name="Bar" Background="{StaticResource Sun}" CornerRadius="5" HorizontalAlignment="Left" Width="0"/>
+    </Grid>
+    <DockPanel Margin="0,12,0,27">
+     <TextBlock x:Name="Counter" FontFamily="Segoe UI Semibold"/>
+     <TextBlock x:Name="Remaining" HorizontalAlignment="Right" Foreground="{StaticResource Muted}"/>
+    </DockPanel>
+    <Button x:Name="Stop" Content="Stop" HorizontalAlignment="Left" MinWidth="106"/>
+   </StackPanel>
+  </Grid>
+  <Grid x:Name="Preview" Grid.Row="1" Margin="32,8,32,4" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="106"/><RowDefinition/><RowDefinition Height="34"/><RowDefinition Height="46"/></Grid.RowDefinitions>
+   <TextBlock Style="{StaticResource Heading}" Text="Preview changes" VerticalAlignment="Top"/>
+   <DockPanel VerticalAlignment="Bottom" Margin="0,0,0,14">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+     <Button x:Name="Toggle" Content="Select none" Style="{StaticResource Flat}" Margin="0,0,12,0" Foreground="{StaticResource Peach}" ToolTipService.ShowOnDisabled="True"/>
+     <ComboBox x:Name="Filter" Width="183" Height="38" AutomationProperties.Name="Filter by group" ToolTip="Filter the preview. Selections are kept across groups."/>
+    </StackPanel>
+    <TextBlock x:Name="PreviewHint" Text="Edit names or uncheck files." Foreground="{StaticResource Muted}" Margin="0,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+   </DockPanel>
+   <Border Grid.Row="1" CornerRadius="12" Padding="3" BorderBrush="#3A3742" BorderThickness="1" Background="#212028">
+    <ListBox x:Name="Proposals" AutomationProperties.Name="Proposed changes">
+     <ListBox.ItemTemplate><DataTemplate>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="99"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.1*"/></Grid.ColumnDefinitions>
+       <CheckBox IsChecked="{Binding Picked,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Eligible}" AutomationProperties.Name="{Binding OriginalPath}" Padding="10,0,0,0">
+        <Border Background="#191821" Width="50" Height="40" CornerRadius="6"><Grid>
+         <Image Source="{Binding Thumbnail,Mode=OneTime}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+         <TextBlock Text="{Binding Badge}" FontSize="11" MaxWidth="46" TextTrimming="CharacterEllipsis" Foreground="#FDC6AF" FontFamily="Segoe UI Semibold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid></Border>
+       </CheckBox>
+       <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Original}" ToolTip="{Binding OriginalPath}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding PreviewInfo}" TextTrimming="CharacterEllipsis" ToolTip="{Binding InfoTip}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+       </StackPanel>
+       <StackPanel Grid.Column="2" VerticalAlignment="Center">
+        <DockPanel>
+         <TextBlock DockPanel.Dock="Right" Text="{Binding Extension}" Style="{StaticResource Small}" Margin="5,0,0,0" VerticalAlignment="Center"/>
+         <TextBox IsEnabled="{Binding Picked}" Text="{Binding Stem,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="New filename" MaxLength="220"/>
+        </DockPanel>
+        <DockPanel Margin="0,4,0,0">
+         <TextBlock Foreground="{StaticResource Peach}" FontSize="12" Text="{Binding Group}" ToolTip="{Binding OutputFolder}" Margin="0,0,8,0"/>
+         <TextBlock Text="{Binding ReportLine}" FontSize="12" ToolTip="{Binding ReportLine}" TextTrimming="CharacterEllipsis" Foreground="#BDB7C6"/>
+        </DockPanel>
+       </StackPanel>
+      </Grid>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </Border>
+   <TextBlock Grid.Row="2" x:Name="PreviewSummary" VerticalAlignment="Center" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis"/>
+   <DockPanel Grid.Row="3">
+    <Button x:Name="Back" Content="Back" Width="124" Margin="0,0,12,0"/>
+    <Button x:Name="Apply" Content="Apply changes" Style="{StaticResource Primary}"/>
+   </DockPanel>
+  </Grid>
+  <Grid x:Name="Report" Grid.Row="1" Margin="32,8,32,4" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="83"/><RowDefinition Height="64"/><RowDefinition/><RowDefinition Height="38"/><RowDefinition Height="45"/></Grid.RowDefinitions>
+   <StackPanel>
+    <TextBlock x:Name="ReportTitle" Style="{StaticResource Heading}"/>
+    <TextBlock x:Name="ReportDetails" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}" Margin="0,5,0,0"/>
+   </StackPanel>
+   <Button x:Name="Explore" Content="Open folder" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0"/>
+   <UniformGrid Grid.Row="1" Columns="4">
+    <StackPanel><TextBlock FontSize="22" FontFamily="Segoe UI Semibold" x:Name="Changed" Foreground="#85D8CB"/><TextBlock Text="Changed" Style="{StaticResource Small}"/></StackPanel>
+    <StackPanel><TextBlock FontSize="22" FontFamily="Segoe UI Semibold" x:Name="Renamed"/><TextBlock Text="Renamed" Style="{StaticResource Small}"/></StackPanel>
+    <StackPanel><TextBlock FontSize="22" FontFamily="Segoe UI Semibold" x:Name="Moved"/><TextBlock Text="Moved" Style="{StaticResource Small}"/></StackPanel>
+    <StackPanel><TextBlock FontSize="22" FontFamily="Segoe UI Semibold" x:Name="Issues"/><TextBlock Text="Skipped or failed" Style="{StaticResource Small}"/></StackPanel>
+   </UniformGrid>
+   <Border Grid.Row="2" CornerRadius="12" Padding="3" BorderBrush="#3A3742" BorderThickness="1" Background="#212028">
+    <Grid>
+     <ListBox x:Name="Results" AutomationProperties.Name="Run report">
+      <ListBox.ItemTemplate><DataTemplate>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="128"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,10,0">
+         <TextBlock Text="{Binding Destination}" FontFamily="Segoe UI Semibold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Destination}"/>
+        <TextBlock Style="{StaticResource Small}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding ReportLine}"><Run Text="{Binding OriginalPath,Mode=OneWay}"/><Run Text="   ·   "/><Run Text="{Binding ReportLine,Mode=OneWay}"/></TextBlock>
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding State}" Foreground="{StaticResource Peach}" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Segoe UI Semibold"/>
+       </Grid>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+     <TextBlock x:Name="Empty" Text="No supported images in this folder." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+    </Grid>
+   </Border>
+   <TextBlock Grid.Row="3" x:Name="Footnote" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+   <DockPanel Grid.Row="4">
+    <Button x:Name="Undo" Content="Undo changes" MinWidth="135" Margin="0,0,10,0"/>
+    <Button x:Name="Save" Content="Save CSV" MinWidth="120" Margin="0,0,12,0"/>
+    <Button x:Name="Done" Content="Done" Style="{StaticResource Primary}"/>
+   </DockPanel>
+  </Grid>
+  <Grid x:Name="Tools" Grid.Row="1" Margin="28,10,28,4" MaxWidth="960" Visibility="Collapsed"/>
+  <Grid x:Name="About" Grid.Row="1" Margin="32,8,32,4" Visibility="Collapsed" Background="#19181F">
+   <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition/><RowDefinition Height="60"/></Grid.RowDefinitions>
+   <StackPanel><TextBlock Style="{StaticResource Heading}" Text="Convergence File Organizer"/>
+    <TextBlock Foreground="{StaticResource Muted}" Margin="0,4,0,0" Text="Version 3.0.2   ·   Convergence Development"/></StackPanel>
+   <Border Grid.Row="1" CornerRadius="12" Background="#24232C" BorderBrush="#413D4A" BorderThickness="1" Padding="18">
+    <ScrollViewer x:Name="CreditsScroll" VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="0,0,12,0">
+      <TextBlock Text="Private by design" FontFamily="Segoe UI Semibold" FontSize="18" Foreground="{StaticResource Peach}"/>
+      <TextBlock Margin="0,7,0,16" TextWrapping="Wrap" Text="Smart labels can include visible titles in filenames. Choose Categories only to avoid copying titles. Recognition uses Meta PE-Core Tiny and Windows text recognition on this device. The model closes after each scan. Downloads and Documents use file types and metadata."/>
+      <TextBlock Text="Model and license" FontFamily="Segoe UI Semibold" FontSize="18" Foreground="{StaticResource Peach}"/>
+      <TextBlock x:Name="Notices" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+   <Button Grid.Row="2" Content="Back" x:Name="AboutBack" Style="{StaticResource Primary}" Width="124" Height="44" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+  </Grid>
+  </Grid>
+  <Grid x:Name="Splash" Grid.RowSpan="2" Background="#19181F">
+   <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+    <Image Width="106" Height="106" Source="{StaticResource Brand}" RenderTransformOrigin=".5,.5">
+     <Image.RenderTransform><ScaleTransform x:Name="Pop"/></Image.RenderTransform>
+    </Image>
+    <TextBlock Text="Convergence Development" FontFamily="Segoe UI Semibold" FontSize="24" Margin="0,21,0,0" HorizontalAlignment="Center"/>
+   </StackPanel>
+  </Grid>
+ </Grid>
+ </Border>
+</Window>

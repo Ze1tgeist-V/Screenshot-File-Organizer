@@ -1,0 +1,33 @@
+# Local builds and editor state
+/bin/
+/obj/
+/dist/
+/.vs/
+/.idea/
+/.vscode/
+*.suo
+*.user
+*.exe
+*.pdb
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+Thumbs.db
+.DS_Store
+
+# Local model sources, exports and private test data
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.run
+*.csv
+/samples/
+/scratch/
+/reports/
+/private/

@@ -1,0 +1,43 @@
+name: Update release notes
+on:
+  push:
+    branches: [main]
+    paths: ['docs/releases/*.md']
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    if: github.repository == 'Ze1tgeist-V/Screenshot-File-Organizer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Update the current description without replacing any downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(cat docs/releases/version.txt)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          notes="docs/releases/$version.md"
+          # A new version is handled by the Windows release workflow.
+          git cat-file -e "$PREVIOUS:$notes" 2>/dev/null || exit 0
+          git diff --quiet "$PREVIOUS" HEAD -- docs/releases/version.txt || exit 0
+          if git diff --quiet "$PREVIOUS" HEAD -- "$notes"; then exit 0; fi
+          [[ $(gh release view --json tagName --jq .tagName) == "v$version" ]]
+          published=$(gh release view "v$version" --json body --jq .body | tr -d '\r')
+          if [[ $published == "$(cat "$notes")" ]]; then exit 0; fi
+          if [[ $published != "$(git show "$PREVIOUS:$notes")" ]]; then
+            echo 'The notes were edited on GitHub. Reconcile them in the repository first.'
+            exit 1
+          fi
+          gh release edit "v$version" --notes-file "$notes"

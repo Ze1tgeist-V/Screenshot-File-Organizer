@@ -1,0 +1,225 @@
+Chat|a conversation in a messaging app|a chat window with message bubbles
+Discord|a discord server with voice channels and messages|the discord chat user interface
+AI Chat|a chat with an AI assistant|a conversation on the chatgpt website
+Meeting|a video call with multiple faces|a video meeting with participants on a grid
+Social|a social media feed of posts|a social networking profile page
+Forum|a discussion thread with comments|a forum on a website
+Code|source code in a programming editor|colorful programming code on a computer
+Game Editor|a game engine editor with a scene tree and inspector|a game development interface with a 3d viewport
+Video Editor|video editing software|a video editing timeline
+Audio Editor|music production software with tracks|an audio editing application with waveforms
+Photo Editor|photo editing software with layers|an image editor with tools and color palettes
+Terminal|a command line terminal window|a computer console with white text
+Logs|a scrolling console log|a log of computer messages
+Spreadsheet|a spreadsheet with a grid of data|an excel sheet of numbers and cells
+Chart|a line graph or bar chart|a data visualization with graphs
+Dashboard|an analytics dashboard showing metrics|a dashboard with charts and numbers
+Diagram|a labeled diagram|a flow chart with arrows connecting boxes
+Table|a table with rows of text and numbers|tabular data with column headers
+Notes|a notepad or notes app|a list of notes
+Checklist|a task list with checkboxes|a to do list
+Document|a page of a text document|a word processor with paragraphs
+Form|a web form with blank input fields|a form with fields and checkboxes
+Article|a news story on a website|a blog article with pictures and paragraphs
+Book|a printed book page|an ebook reader page
+Resume|a resume with work experience|a curriculum vitae document
+Recipe|a recipe with ingredients and instructions|a cooking recipe page
+Receipt|a printed store receipt|a purchase receipt with prices
+Invoice|an invoice with a subtotal|a bill for payment
+Presentation|a presentation slide|a powerpoint presentation
+Settings|the system settings menu|a settings page with toggle switches
+Dialog|a popup message dialog box|a small dialog box with buttons
+Error|a computer error message|an application crash message
+Sign In|a login screen with password field|a sign in page
+Installer|a software installation wizard|a setup window with a progress bar
+Download|a list of file downloads|a download progress indicator
+Task Manager|windows task manager with running processes|system monitor with cpu usage
+Calculator|a calculator app|a calculator keypad on a screen
+Keyboard|a virtual phone keyboard|an onscreen keyboard
+Home Screen|a phone home screen full of app icons|a mobile app launcher grid
+Lock Screen|a phone lock screen with clock|a lock screen with time over wallpaper
+Email|an email inbox|an email message
+Calendar|a monthly calendar|a calendar app
+Weather|a weather forecast|temperature and weather icons
+Map|a street map|a road map with directions
+Shopping|an online store product page|a shopping cart on a website
+Search|a web search results page|a search engine page
+Browser|a web browser window|a website with browser tabs
+Files|a file manager window|a folder in file explorer
+Desktop|a desktop with icons|computer wallpaper with desktop icons
+Gallery|a grid of photo thumbnails|an image gallery
+Video|a video player with playback controls|a video streaming site
+Music|a music player with album art|a music playlist
+Game Library|a steam library of games|a grid of video game covers
+Game|a video game screenshot|a scene from a video game with a heads up display
+Game Menu|a video game menu|a game start screen
+Game Map|a video game world map|a fantasy game map with icons
+Game Lobby|a multiplayer video game lobby|a video game character selection screen
+Character|a video game character in costume|a fantasy character
+Card Game|a digital card game|a deck of collectible trading cards
+Strategy Game|a strategy game viewed from above|an overhead view of a game battlefield
+Pixel Art|a retro pixel art scene|a pixel art game
+Game Scene|a third person view in a 3D video game|a first person 3D game with a HUD
+Inventory|a video game inventory screen|a character equipment menu in a game
+Leaderboard|a video game scoreboard|a leaderboard with scores and ranks
+Racing|a racing game|a car race on a track
+Sports|a sports match|a sporting event on television
+Space|a space scene with planets and stars|a starry galaxy in space
+Spacecraft|a spaceship flying in outer space|a spacecraft
+Planet|a planet in space|the surface of a planet
+Moon|the moon in the night sky|the surface of the moon
+Rocket|a rocket launch|a space rocket taking off
+Astronaut|an astronaut in a space suit|a portrait of an astronaut
+Illustration|a digital painting|an illustration or drawing
+Sketch|a pencil sketch|a black and white line drawing
+Comic|a comic strip with speech bubbles|a manga page
+Anime|an anime character|a Japanese anime scene
+Meme|an internet meme with captions|a funny picture with text above and below
+Poster|a movie poster|a promotional poster
+Icon|an application icon|a single icon on a plain background
+Pattern|a repeating pattern|a grid of colored squares
+Animation|a cartoon scene|an animated scene
+Design|a graphic design editor|digital art software with tool panels
+3D Model|a three dimensional modelling application|a 3d model on a grid
+Mountain|snowy mountain peaks|a mountain landscape
+Beach|a sandy beach and ocean|waves along a coastline
+Forest|a dense forest of trees|a woodland path
+Lake|a lake with reflections|a peaceful lake and hills
+Waterfall|a waterfall in nature|a waterfall on rocks
+River|a winding river|a river through a valley
+Sunset|an orange sunset or sunrise|a golden sunset sky
+Sky|white clouds and blue sky|a cloudy sky
+Night Sky|stars in the night sky|a starry sky over land
+Desert|sand dunes in the desert|a dry desert landscape
+Snow|a snowy winter landscape|snow covered trees
+Landscape|a scenic outdoor landscape|nature scenery
+Grass|green grass|a grassy field
+Tree|a tree with leaves|a single tree
+Rocks|a rocky surface|gravel and stones
+Ocean|an ocean wave|waves at sea
+Road|a road through the countryside|a highway
+City|a city skyline|a city street
+Building|a building facade|a house exterior
+Architecture|an architectural landmark|a historic building
+Brick Wall|a wall of bricks|a close up of brickwork
+Room|an indoor room with furniture|a home interior
+Desk|a computer desk setup|a home office desk with monitors
+Kitchen|a kitchen countertop|the interior of a kitchen
+Phone|a smartphone|a mobile phone in a hand
+Computer|a desktop computer|a laptop computer
+Camera|a camera on a tripod|a person taking pictures with a camera
+Product|a product on a white background|a product photograph
+Car|a car|an automobile
+Motorcycle|a motorcycle|a motorbike
+Bicycle|a bicycle|a cyclist
+Airplane|an airplane|an aircraft in flight
+Boat|a boat on the water|a ship at sea
+Food|a plate of food|a meal
+Coffee|a cup of coffee|a coffee mug
+Drink|a beverage in a glass|a bottle of soda
+Flowers|colorful flowers|a close-up of a flower
+Cat|a pet cat|a kitten
+Dog|a pet dog|a puppy
+Bird|a flying bird|a bird perched on a branch
+Horse|a horse|a pony
+Fish|a fish underwater|an aquarium full of fish
+Animal|a wild animal|a mammal
+Portrait|a portrait of a person|a selfie
+Photo|a black and white photograph of a person|a vintage portrait photograph
+People|a group of people|people at an event
+Logo|a company logo|a graphic symbol
+Abstract|abstract art with colorful shapes|an abstract wallpaper
+QR Code|a qr code|a black and white square qr code
+Unknown|a blank background|a solid color with no subject
+Voice Settings|voice and audio settings menu with sliders|microphone and speaker configuration
+Display Settings|a screen resolution and display settings menu|monitor display settings
+Network Settings|a wifi settings screen listing networks|internet connection settings
+Graphics Settings|a video game graphics settings menu|game graphics options with sliders
+Game Controls|a video game key bindings menu|a game controller diagram with button labels
+Character Creator|a video game character customization screen|a character creation menu with a 3d avatar
+Skill Tree|a game skill tree with connected abilities|a video game upgrade tree
+Quest Log|a role playing quest log menu|a video game list of missions
+Crafting Menu|a game crafting menu with materials|a crafting recipe in a video game
+Game Inventory|a fantasy game inventory with item slots|a video game inventory full of gear icons
+Game Dialogue|a game dialogue choice menu|a video game character with subtitles
+Game Scoreboard|a multiplayer game match scoreboard|a match result screen with player statistics
+Deck Builder|a collectible card game deck builder|a game collection of trading cards in a grid
+Card Battle|a card game board with cards in play|a digital trading card match
+Board Game|a board game with playing pieces|a board game on a table
+Chess Board|a chessboard|a chess game in progress
+Space Flight|a space exploration game flying a ship|a spaceship cockpit in a video game
+Space Station|a space station in orbit|a science fiction space station
+Space Battle|a battle between spaceships|a space combat video game
+Car Race|a racing game with cars on a track|a car race with a speedometer
+City Builder|a city building simulation game|a video game city seen from above
+Fantasy Castle|a fantasy castle in a video game|a medieval castle landscape
+Fantasy Battle|a fantasy role playing game battle|a fantasy boss fight in a game
+Fantasy Map|an illustrated fantasy world map|a parchment map with mountains
+Dungeon|a fantasy dungeon in a video game|a dark stone dungeon
+Voxel World|a voxel game with cubic blocks|a blocky 3d voxel landscape
+Platform Game|a side scrolling platform game|a platformer video game
+Pixel Landscape|a landscape drawn in pixel art|a retro pixel art environment
+Game HUD|a first person game with a crosshair and health bar|a video game first person view with a hud
+Game Stream|a live video game stream with a webcam overlay|a gaming livestream with a chat sidebar
+File List|a file explorer list of files and folders|a file list with names and modification dates
+Storage Drives|a list of computer disk drives with storage bars|disk space usage with drive icons
+CPU Usage|a CPU performance graph in task manager|a computer processor usage monitor
+Code Diff|a source code difference viewer|red and green lines of code changes
+Code Error|a programming error traceback|a code editor showing a compiler error
+Terminal Output|a terminal window full of command output|command line console output text
+Node Graph|a visual programming node graph|a node editor with wires connecting boxes
+3D Viewport|a 3d editor viewport with transform gizmos|a 3d modeling interface with a grid
+Wireframe Model|a wireframe mesh of a three dimensional model|a polygon wireframe model
+Character Model|a 3d character model in design software|a character in a neutral pose in a 3d editor
+Video Timeline|a video editing timeline with clips|media editing tracks with a playhead
+Audio Waveform|sound waveform tracks|an audio signal displayed as a waveform
+Color Picker|a color picker with a gradient|a color wheel palette
+Video Call|a group video meeting with a grid of faces|a video call window
+Message Thread|a scrolling conversation with message bubbles|text messages in a phone app
+Email Inbox|a list of received emails|email inbox with rows of messages
+Product Listing|a product details page on a shopping site|a merchandise listing showing a price
+Shopping Cart|a checkout cart with product prices|an online shopping basket
+Music Playlist|a music streaming playlist with album covers|a list of songs in an audio player
+Album Cover|a music album cover|album artwork
+Video Thumbnails|a grid of video thumbnails|a list of suggested videos with preview images
+Road Directions|a navigation route on a map|a turn by turn route with a highlighted road
+Satellite Map|a satellite view on a map|an aerial map of a city
+Weather Radar|a rainfall weather radar map|a storm radar screen
+Weather Forecast|a weather forecast with day icons|a weekly forecast with temperatures
+Stock Chart|a candlestick chart|a stock trading chart with red and green candles
+Bar Chart|a bar chart with labeled bars|a vertical bar graph
+Line Graph|a plotted line graph with axes|a data trend line chart
+Pie Chart|a pie chart with colored slices|a circular donut chart
+Monthly Calendar|a calendar grid showing one month|a monthly calendar with events
+Sheet Music|a page of musical notation|sheet music with notes
+Handwritten Notes|handwritten notes on paper|a page of handwriting
+Book Page|a printed page of a book with paragraphs|a page of typeset text
+Star Field|a field of stars and distant galaxies|a deep space star field
+Spiral Galaxy|a spiral galaxy|a galaxy with spiral arms
+Space Nebula|a colorful nebula in outer space|a cloud of glowing gas in space
+Moon Surface|craters on the moon|a detailed photograph of the moon
+Rocket Launch|a space rocket launching with flames and smoke|a rocket taking off from a launch pad
+Mountain Lake|a mountain reflected in a lake|a lake surrounded by mountains
+Snowy Peaks|snow covered mountain peaks|a snowy mountain summit
+Ocean Sunset|a sun setting over the ocean|a beach at sunset
+Forest Trail|a trail through woods|a path shaded by trees
+Forest Waterfall|a waterfall surrounded by trees|a waterfall in a forest
+City Skyline|a skyline of skyscrapers|a distant city skyline
+City Street|a street between city buildings|a road in a city
+City Lights|a city at night with lights|an illuminated city skyline at night
+Castle|a medieval stone castle|a castle with towers
+Temple|an ornate temple building|a temple with a decorative roof
+Computer Desk|a desk with computer monitors|a desk with a keyboard and screen
+Coffee Cup|a ceramic cup of coffee|a mug filled with coffee
+Pizza|a pizza with toppings|a slice of pizza
+Burger|a hamburger|a cheeseburger in a bun
+Flower Closeup|a macro photo of a flower|a close up of flower petals
+Tabby Cat|a striped tabby cat|a tabby cat face
+Black Cat|a black cat|a cat with black fur
+Orange Cat|a ginger cat|a cat with orange fur
+Puppy|a puppy|a young dog
+Bird Portrait|a close up of a bird|a bird with colorful feathers
+Anime Portrait|an anime character portrait|a close up of an anime face
+Character Art|a digital character illustration|concept art of a character
+Logo Design|graphic design of a logo|a brand logo on a plain background
+Abstract Shapes|a wallpaper with colorful abstract shapes|a pattern of abstract shapes

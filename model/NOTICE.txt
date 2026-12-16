@@ -1,0 +1,4 @@
+This product includes a modified version of PE-Core-T16-384 from Meta Platforms, Inc. and affiliates, licensed under the Apache License, Version 2.0. See LICENSE.PE.txt.
+Source: https://github.com/facebookresearch/perception_models
+Original weights: https://huggingface.co/facebook/PE-Core-T16-384
+Modifications by Convergence Development: fixed-size ONNX export, weight quantization, precomputed text embeddings and category selection. No original text encoder is distributed.
