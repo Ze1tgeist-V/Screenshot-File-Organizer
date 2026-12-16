@@ -123,7 +123,7 @@ namespace Organizer {
                 catch(Exception e){Problem(e);}
             };
             var auto=Stack(Card(Stack(Label("Watch these folders",16,null),Help("Apply the current actions to new files after they settle. Watching stops when you close the app. Review a sample with Preview before starting."),rootCopy(draft.Folder),start)),
-                Card(Stack(Label("File Explorer",16,null),Help("Add “Open in Convergence File Organizer” to a folder’s right-click menu for this account. The shortcut uses this EXE’s current location."),explorer)));
+                Card(Stack(Label("File Explorer",16,null),Help("Add “Open in Screenshot File Organizer” to a folder’s right-click menu for this account. The shortcut uses this EXE’s current location."),explorer)));
             var pages=new FrameworkElement[]{scope,names,conditionsPage,presetsPage,auto};
             foreach(var p in pages){
                 foreach(var card in ((StackPanel)p).Children.OfType<Border>()){

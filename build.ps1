@@ -55,7 +55,7 @@ if ($Preview -or $Gallery) {
     else { & "$out\Preview.exe" "$out" }
     if ($LASTEXITCODE) { throw 'UI tests failed' }
 } else {
-    Build-Binary ($ui + @('/target:winexe',"/out:$out\ConvergenceOrganizer.exe",'/main:Organizer.Program') + $source)
-    Get-Item -LiteralPath "$out\ConvergenceOrganizer.exe" | Select-Object FullName,Length
+    Build-Binary ($ui + @('/target:winexe',"/out:$out\ScreenshotFileOrganizer.exe",'/main:Organizer.Program') + $source)
+    Get-Item -LiteralPath "$out\ScreenshotFileOrganizer.exe" | Select-Object FullName,Length
 }
 } finally { Pop-Location }

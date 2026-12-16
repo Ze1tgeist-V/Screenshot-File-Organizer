@@ -4,11 +4,11 @@
 
 ## Verify a download
 
-Download **ConvergenceFileOrganizer.exe** and **SHA256SUMS.txt** from the [same release](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases). In PowerShell, open the folder containing both files and run
+Download **ScreenshotFileOrganizer.exe** and **SHA256SUMS.txt** from the [same release](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases). In PowerShell, open the folder containing both files and run
 
 ```powershell
 $expected = ((Get-Content .\SHA256SUMS.txt -Raw).Trim() -split '\s+')[0]
-$actual = (Get-FileHash .\ConvergenceFileOrganizer.exe -Algorithm SHA256).Hash
+$actual = (Get-FileHash .\ScreenshotFileOrganizer.exe -Algorithm SHA256).Hash
 if ($actual -ne $expected) { throw 'Checksum mismatch. Do not open this copy.' }
 "SHA-256 matches the release."
 ```
@@ -25,7 +25,7 @@ Set-Location Screenshot-File-Organizer
 .\build.ps1
 ```
 
-The standalone EXE is written to **..\bin\ConvergenceOrganizer.exe**. The release job gives it the stable download name **ConvergenceFileOrganizer.exe**. Keep the executable in its intended location before adding the optional Explorer shortcut.
+The build writes **..\bin\ScreenshotFileOrganizer.exe**. GitHub lists the file as **Screenshot File Organizer.exe**. Keep the executable in its intended location before adding the optional Explorer shortcut.
 
 The build checks both bundled model hashes, renders the Windows icon at nine sizes, compiles the C# sources and embeds the XAML, models, vocabulary and notices. Python and model downloads are only necessary for [regenerating weights](models.md).
 
@@ -59,4 +59,4 @@ The [Windows workflow](../.github/workflows/windows.yml) builds pull requests wi
 
 To correct the latest release description, edit the matching Markdown file in `docs/releases` on main. The [notes workflow](../.github/workflows/notes.yml) skips new versions and leaves tags and binaries alone. If the text on GitHub was edited separately, reconcile that difference before syncing.
 
-The workflow uses [GitHub CLI](https://cli.github.com/manual/gh_release_create) and its temporary repository token. It needs permission to write release assets. Run `-Test` and `-Preview` for the full recognition and interface suites. If automation is unavailable, build locally, rename the binary as above, produce the checksum, and upload both files to a release tagged with the version. Use a new tag for each published build.
+The workflow uses [GitHub CLI](https://cli.github.com/manual/gh_release_create) and its temporary repository token. It needs permission to write release assets. Run `-Test` and `-Preview` for the full recognition and interface suites. If automation is unavailable, build locally, produce the checksum, and upload both files to a release tagged with the version. Use a new tag for each published build.

@@ -1,17 +1,17 @@
 <div align="center">
   <img src="docs/images/organizer.png" width="84" alt="">
-  <h1>Convergence File Organizer</h1>
+  <h1>Screenshot File Organizer</h1>
   <p>Rename screenshots, sort downloads and documents, and find duplicate files on Windows.</p>
   <p><strong>Your files stay private. Everything runs locally on your PC.</strong><br>
   The organizer works without connecting to the internet. It never uploads your files or sends usage data.</p>
   <p>
-    <a href="https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest/download/ConvergenceFileOrganizer.exe"><img src="docs/images/download-windows.svg" width="284" alt="Download for Windows (.exe)"></a><br>
+    <a href="https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest/download/ScreenshotFileOrganizer.exe"><img src="docs/images/download-windows.svg" width="284" alt="Download Screenshot File Organizer for Windows (.exe)"></a><br>
     <sub>Portable EXE · <a href="#how-screenshots-get-their-names">Meta PE-Core Tiny included</a> · No installer or account required</sub>
   </p>
   <p><a href="#system-requirements">System requirements</a> · <a href="docs/guide.md">User guide</a> · <a href="PRIVACY.md">Privacy</a> · <a href="https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest">Release notes</a></p>
 </div>
 
-<p align="center"><img src="docs/images/home.png" width="520" alt="Screenshot Organizer with the top-left pin on, Smart labels selected and Discord Voice Settings.png as the suggested name"></p>
+<p align="center"><img src="docs/images/home.png" width="520" alt="Screenshot File Organizer with the top-left pin on, Smart labels selected and Discord Voice Settings.png as the suggested name"></p>
 
 ## How screenshots get their names
 

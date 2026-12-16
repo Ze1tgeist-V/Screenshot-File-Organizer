@@ -1,10 +1,10 @@
-# Help with Convergence File Organizer
+# Help with Screenshot File Organizer
 
-[Download the latest EXE](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest/download/ConvergenceFileOrganizer.exe) · [User guide](docs/guide.md) · [Privacy](PRIVACY.md)
+[Download the latest EXE](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest/download/ScreenshotFileOrganizer.exe) · [User guide](docs/guide.md) · [Privacy](PRIVACY.md)
 
 ## Get started
 
-Download **ConvergenceFileOrganizer.exe** under [Releases](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest). The source archives are for building the app. Put the EXE in a folder where you plan to keep it and open it. The model is already inside.
+Download **ScreenshotFileOrganizer.exe** under [Releases](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest). The source archives are for building the app. Put the EXE in a folder where you plan to keep it and open it. The model is already inside.
 
 The **Runs on this device** button in the lower right shows the version and credits. The tested desktop configuration is Windows 11 x64 with .NET Framework 4.8.1. This release is unsigned. If Windows warns you about the file, check the [source and checksum](docs/windows.md#verify-a-download). A matching checksum confirms that the bytes match the published copy. It cannot prove who signed a file. Follow your device's security policy.
 

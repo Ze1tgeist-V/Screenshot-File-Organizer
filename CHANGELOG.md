@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.3](docs/releases/3.0.3.md) · December 16, 2026
+
+* Renamed the app to Screenshot File Organizer and the executable to `ScreenshotFileOrganizer.exe`.
+* Kept the existing history, presets and saved corrections. The new build can remove an older Explorer shortcut.
+* Updated the download links, release titles and Windows package checks.
+
 ## [3.0.2](docs/releases/3.0.2.md) · December 16, 2026
 
 * Moved the always-on-top control to the top left and replaced its text with a pin. The pin starts upright and tilts when unpinned.

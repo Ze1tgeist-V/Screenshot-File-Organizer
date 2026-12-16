@@ -40,7 +40,7 @@ namespace Organizer {
             return b;
         }
         void Problem(Exception e){MessageBox.Show(Window,e.GetBaseException().Message,Window.Title,MessageBoxButton.OK,MessageBoxImage.Warning);}
-        bool Accept(string question){return MessageBox.Show(Window,question,"Convergence File Organizer",MessageBoxButton.YesNo,
+        bool Accept(string question){return MessageBox.Show(Window,question,"Screenshot File Organizer",MessageBoxButton.YesNo,
             MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;}
         static StackPanel Stack(params UIElement[] elements){
             var panel=new StackPanel();foreach(var item in elements)panel.Children.Add(item);return panel;

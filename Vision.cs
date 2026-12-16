@@ -84,7 +84,7 @@ namespace Organizer {
 
     static class Labels {
         static readonly string[] categories={
-            "Organizer|screenshot organizer|downloads organizer|document organizer",
+            "Organizer|screenshot file organizer|screenshot organizer|downloads organizer|document organizer",
             "Preview|preview changes|print preview",
             "License|apache license|mit license|license agreement|license terms|open source licenses",
             "Report|run complete|run finished|changes undone",

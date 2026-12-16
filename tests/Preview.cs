@@ -51,6 +51,8 @@ class Preview {
         string[] ids={"PhotosMode","DownloadsMode","DocsMode","Folder","IncludeSubfolders","Naming","Options","Organize","Grouping","Run","Review"};
         CheckPin();
         var before=ids.Select(Bounds).ToArray();
+        if(ui.Get<StackPanel>("Intro").IsVisible)
+            Assert(Bounds("HeadingText").Right<=Bounds("Artwork").Left+26,"heading clears artwork at "+width);
         var home=ui.Get<ScrollViewer>("Home");
         Console.WriteLine("Layout {0}x{1}, window {2}, root {3}, scale {4}, viewport {5}, content {6}, run {7}",width,height,ui.Window.RenderSize,ui.Get<Border>("Outer").RenderSize,ui.Get<ScaleTransform>("UIScale").ScaleY,home.ViewportHeight,home.ExtentHeight,Bounds("Run"));
         foreach(string tab in new[]{"DownloadsMode","DocsMode","PhotosMode"}) {
@@ -166,6 +168,9 @@ class Preview {
         Assert(ui.Get<Grid>("Splash").Visibility==Visibility.Collapsed && ui.Get<ScrollViewer>("Home").IsEnabled,"automatic startup");
         var includeDate=ui.Get<CheckBox>("IncludeDate");
         Assert(ui.Window.Topmost,"always on top at startup");
+        const string product="Screenshot File Organizer";
+        Assert(ui.Window.Title==product && ui.Get<TextBlock>("HeadingText").Text==product &&
+            ui.Get<TextBlock>("CompactTitle").Text==product,"product name in full and compact windows");
         CheckPin();
         Click("Pin");Assert(!ui.Window.Topmost,"unpin");CheckPin();
         Click("Pin");Assert(ui.Window.Topmost,"repin");CheckPin();

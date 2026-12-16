@@ -29,7 +29,7 @@ jobs:
         run: |
           $tag = gh release view --json tagName --jq .tagName
           if ($LASTEXITCODE -or $tag -notmatch '^v\d+\.\d+\.\d+$') { throw 'Missing or unexpected release tag' }
-          gh release download $tag --pattern ConvergenceFileOrganizer.exe --pattern SHA256SUMS.txt --dir "$env:RUNNER_TEMP/package"
+          gh release download $tag --pattern ScreenshotFileOrganizer.exe --pattern SHA256SUMS.txt --dir "$env:RUNNER_TEMP/package"
           if ($LASTEXITCODE) { throw 'Release download failed' }
           "PACKAGE_VERSION=$($tag.Substring(1))" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Verify the downloaded EXE and checksum

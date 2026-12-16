@@ -2,6 +2,12 @@
 
 [Current release](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/latest) · [Run the tests](windows.md#run-tests) · [Help and recovery](../SUPPORT.md)
 
+## Version 3.0.3
+
+The [Windows release](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/tag/v3.0.3) uses **Screenshot File Organizer** in the window title, the About panel and the Windows file properties. The executable is `ScreenshotFileOrganizer.exe`. [Verify its SHA-256](windows.md#verify-a-download) with the checksum from the same release.
+
+Versions 3.0.1 and 3.0.2 now use the same download filename. Their executable bytes and hashes are unchanged, so those builds still show the original name inside the app.
+
 ## Version 3.0.2
 
 The [Windows download](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/tag/v3.0.2) is unsigned. Its size is 8,573,440 bytes and its SHA-256 is `58650d00c63e890c6d5ae67e42c29dc7aeafea222744cc3cfe5ee9f6ef071f7d`. The full suite passed 245 checks on a Windows Server 2022 runner. The interface tests covered OCR and PE-Core naming, file moves, undo, sensitive file selection, duplicate review, and folder watching.
@@ -22,7 +28,7 @@ December 16, 2026
 | Recycling and restoration | A Windows Server 2022 runner found the disposable copy in the Windows Recycle Bin, restored it and verified that it matched the untouched original. It also recycled and restored an empty folder. |
 | Windows refusal | In a restricted local environment, Windows denied the recycle operation. Both test files stayed in place. |
 
-The published `ConvergenceFileOrganizer.exe` is 8,570,880 bytes. Its SHA-256 is `24113d3bfe8b975a7ece6d37fb229e288ff4889275f319c3e4f6935990e7cabb`. This checksum applies only to the [published 3.0.1 asset](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/download/v3.0.1/ConvergenceFileOrganizer.exe). The file is unsigned.
+The published `ScreenshotFileOrganizer.exe` is 8,570,880 bytes. Its SHA-256 is `24113d3bfe8b975a7ece6d37fb229e288ff4889275f319c3e4f6935990e7cabb`. This checksum applies only to the [published 3.0.1 asset](https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/releases/download/v3.0.1/ScreenshotFileOrganizer.exe). The file is unsigned.
 
 The runner verified the downloaded release without launching it. The functional tests compiled the application code in separate test harnesses. The [restoration test](../tests/RecycleTest.cs) exercises the same recycling code shipped in the release. The app itself leaves restoration to Windows.
 

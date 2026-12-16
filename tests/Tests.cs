@@ -72,6 +72,10 @@ partial class Tests {
         finally {Directory.Delete(root,true);}
     }
     static void ReleaseChecks(string root){
+        Check(ExplorerMenu.OwnsCaption("Open in Screenshot File Organizer") &&
+            ExplorerMenu.OwnsCaption("Open in Convergence File Organizer") &&
+            !ExplorerMenu.OwnsCaption("Open in another app"),"keep control of previous Explorer shortcuts");
+        Check(Labels.Classify("Screenshot File Organizer","Downloads\nSettings")=="Organizer","recognize the current organizer heading");
         var modified=new DateTime(2025,1,2,13,37,0);
         var expected=new DateTime(2026,12,16,8,9,10);
         Check(Names.Date("Screenshot 2026-12-16 08-09-10.png",null,modified)==expected,"clock is not a date");

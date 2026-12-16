@@ -15,12 +15,12 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Convergence File Organizer")]
+[assembly: AssemblyTitle("Screenshot File Organizer")]
 [assembly: AssemblyCompany("Convergence Development")]
-[assembly: AssemblyProduct("Convergence File Organizer")]
+[assembly: AssemblyProduct("Screenshot File Organizer")]
 [assembly: AssemblyCopyright("© 2026 Convergence Development")]
-[assembly: AssemblyVersion("3.0.2.0")]
-[assembly: AssemblyFileVersion("3.0.2.0")]
+[assembly: AssemblyVersion("3.0.3.0")]
+[assembly: AssemblyFileVersion("3.0.3.0")]
 
 namespace Organizer {
     static class Program {
@@ -33,7 +33,7 @@ namespace Organizer {
                 if(args.Length==3 && args[1]=="--folder" && Directory.Exists(args[2]))ui.OpenFolder(args[2]);
                 app.Run(ui.Window);
             } catch(Exception ex) {
-                MessageBox.Show(ex.GetBaseException().Message,"Convergence File Organizer",MessageBoxButton.OK,MessageBoxImage.Error);
+                MessageBox.Show(ex.GetBaseException().Message,"Screenshot File Organizer",MessageBoxButton.OK,MessageBoxImage.Error);
             }
         }
     }
@@ -258,7 +258,7 @@ namespace Organizer {
             name.ItemsSource=shots?new[]{"Smart labels","Date and time","Categories only"}:new[]{"Clean names","Date and time","Read document"};
             group.ItemsSource=shots?Profiles.PhotoGroups:Profiles.FileGroups;
             name.SelectedIndex=naming[id];group.SelectedIndex=grouping[id];
-            Text("HeadingText",new[]{"Screenshot Organizer","Downloads Organizer","Document Organizer"}[id]);
+            Text("HeadingText",new[]{"Screenshot File Organizer","Downloads Organizer","Document Organizer"}[id]);
             Text("Tagline",new[]{"Name and sort screenshots on this device.","Sort mixed files and skip unfinished downloads.","Sort documents and leave other files in place."}[id]);
             switching=false;
             Refresh();

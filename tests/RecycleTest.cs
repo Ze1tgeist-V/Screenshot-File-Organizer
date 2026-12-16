@@ -43,7 +43,7 @@ class RecycleTest {
         var id="Organizer QA "+Guid.NewGuid().ToString("N");
         string kept=Path.Combine(root,id+".txt"),copy=Path.Combine(root,id+" (1).txt");
         string empty=Path.Combine(root,id+" empty");
-        const string data="Convergence File Organizer disposable sample";
+        const string data="Screenshot File Organizer disposable sample";
         try{
             File.WriteAllText(kept,data);
             File.Copy(kept,copy);

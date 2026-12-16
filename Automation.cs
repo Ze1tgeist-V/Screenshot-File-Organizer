@@ -12,12 +12,17 @@ using System.Windows.Threading;
 
 namespace Organizer {
     static class ExplorerMenu {
+        // Keep the existing registration key so users can manage an earlier shortcut.
         const string Key=@"Software\Classes\Directory\shell\ConvergenceOrganizer";
-        const string Caption="Open in Convergence File Organizer";
+        const string Caption="Open in Screenshot File Organizer";
+        const string LegacyCaption="Open in Convergence File Organizer";
         static string Exe {get{return Assembly.GetExecutingAssembly().Location;}}
         internal static bool Enabled(){
             using(var key=Registry.CurrentUser.OpenSubKey(Key))
-                return key!=null && (string)key.GetValue("")==Caption;
+                return key!=null && OwnsCaption(key.GetValue("") as string);
+        }
+        internal static bool OwnsCaption(string value) {
+            return value==Caption || value==LegacyCaption;
         }
         internal static void Set(bool enable){
             if(!enable){
