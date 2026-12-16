@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a change to a file organization task.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to organize?
+      description: Give a small example with made-up file names and the desired result.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you like the app to handle it?
+    validations:
+      required: true

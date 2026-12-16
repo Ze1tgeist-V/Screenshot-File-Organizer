@@ -1,0 +1,226 @@
+v826_0
+Chat
+Discord
+AI Chat
+Meeting
+Social
+Forum
+Code
+Game Editor
+Video Editor
+Audio Editor
+Photo Editor
+Terminal
+Logs
+Spreadsheet
+Chart
+Dashboard
+Diagram
+Table
+Notes
+Checklist
+Document
+Form
+Article
+Book
+Resume
+Recipe
+Receipt
+Invoice
+Presentation
+Settings
+Dialog
+Error
+Sign In
+Installer
+Download
+Task Manager
+Calculator
+Keyboard
+Home Screen
+Lock Screen
+Email
+Calendar
+Weather
+Map
+Shopping
+Search
+Browser
+Files
+Desktop
+Gallery
+Video
+Music
+Game Library
+Game
+Game Menu
+Game Map
+Game Lobby
+Character
+Card Game
+Strategy Game
+Pixel Art
+Game Scene
+Inventory
+Leaderboard
+Racing
+Sports
+Space
+Spacecraft
+Planet
+Moon
+Rocket
+Astronaut
+Illustration
+Sketch
+Comic
+Anime
+Meme
+Poster
+Icon
+Pattern
+Animation
+Design
+3D Model
+Mountain
+Beach
+Forest
+Lake
+Waterfall
+River
+Sunset
+Sky
+Night Sky
+Desert
+Snow
+Landscape
+Grass
+Tree
+Rocks
+Ocean
+Road
+City
+Building
+Architecture
+Brick Wall
+Room
+Desk
+Kitchen
+Phone
+Computer
+Camera
+Product
+Car
+Motorcycle
+Bicycle
+Airplane
+Boat
+Food
+Coffee
+Drink
+Flowers
+Cat
+Dog
+Bird
+Horse
+Fish
+Animal
+Portrait
+Photo
+People
+Logo
+Abstract
+QR Code
+Unknown
+Voice Settings
+Display Settings
+Network Settings
+Graphics Settings
+Game Controls
+Character Creator
+Skill Tree
+Quest Log
+Crafting Menu
+Game Inventory
+Game Dialogue
+Game Scoreboard
+Deck Builder
+Card Battle
+Board Game
+Chess Board
+Space Flight
+Space Station
+Space Battle
+Car Race
+City Builder
+Fantasy Castle
+Fantasy Battle
+Fantasy Map
+Dungeon
+Voxel World
+Platform Game
+Pixel Landscape
+Game HUD
+Game Stream
+File List
+Storage Drives
+CPU Usage
+Code Diff
+Code Error
+Terminal Output
+Node Graph
+3D Viewport
+Wireframe Model
+Character Model
+Video Timeline
+Audio Waveform
+Color Picker
+Video Call
+Message Thread
+Email Inbox
+Product Listing
+Shopping Cart
+Music Playlist
+Album Cover
+Video Thumbnails
+Road Directions
+Satellite Map
+Weather Radar
+Weather Forecast
+Stock Chart
+Bar Chart
+Line Graph
+Pie Chart
+Monthly Calendar
+Sheet Music
+Handwritten Notes
+Book Page
+Star Field
+Spiral Galaxy
+Space Nebula
+Moon Surface
+Rocket Launch
+Mountain Lake
+Snowy Peaks
+Ocean Sunset
+Forest Trail
+Forest Waterfall
+City Skyline
+City Street
+City Lights
+Castle
+Temple
+Computer Desk
+Coffee Cup
+Pizza
+Burger
+Flower Closeup
+Tabby Cat
+Black Cat
+Orange Cat
+Puppy
+Bird Portrait
+Anime Portrait
+Character Art
+Logo Design
+Abstract Shapes
