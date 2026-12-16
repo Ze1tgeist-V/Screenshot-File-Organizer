@@ -171,17 +171,6 @@
    </Canvas>
   </Viewbox>
 
-  <DrawingImage x:Key="Brand"><DrawingImage.Drawing>
-    <DrawingGroup>
-     <GeometryDrawing Brush="#ED6E97" Geometry="M32,2 A30,30 0 1 1 31.99,2Z"/>
-     <GeometryDrawing Brush="#FFC164" Geometry="M32 2a30 30 0 0 1 28 40A30 30 0 0 0 15 11 30 30 0 0 1 32 2"/>
-     <GeometryDrawing Brush="#72D5CC" Geometry="M4 22a30 30 0 0 0 48 34 30 30 0 0 1-43-26Z"/>
-     <GeometryDrawing Brush="#15131A" Geometry="M32,9 A23,23 0 1 1 31.99,9Z"/>
-     <!-- Match the higher eye line and compact smile of the website mascot. -->
-     <GeometryDrawing Brush="#FFF4DF" Geometry="M25.3,27 A2.25,2.25 0 1 1 25.29,27Z M38.7,27 A2.25,2.25 0 1 1 38.69,27Z"/>
-     <GeometryDrawing Geometry="M29.5,33.5 V34 A2.5,2.5 0 0 0 34.5,34 V33.5"><GeometryDrawing.Pen><Pen Brush="#FFF4DF" Thickness="1.85" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen></GeometryDrawing>
-    </DrawingGroup>
-  </DrawingImage.Drawing></DrawingImage>
  </Window.Resources>
  <Border BorderBrush="#3B3944" BorderThickness="1" Background="#19181F" x:Name="Outer">
  <Grid>
@@ -208,7 +197,7 @@
   <Grid Grid.Row="2" Margin="32,0" MaxWidth="960">
    <Button x:Name="Website" Style="{StaticResource Flat}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-5,0,0,0" ToolTip="Visit convergence-development.com">
     <StackPanel Orientation="Horizontal">
-     <Image Source="{StaticResource Brand}" Width="23" Height="23"/>
+     <Image x:Name="FooterBrand" Width="23" Height="23"/>
      <TextBlock Text="Convergence Development" Margin="9,0,7,0" Foreground="#C6C0CE" FontSize="12.5" VerticalAlignment="Center"/>
      <Path Data="M0,8 L8,0 M1,0 H8 V7" Stroke="#A09AAA" StrokeThickness="1.2" VerticalAlignment="Center"/>
     </StackPanel>
@@ -319,7 +308,7 @@
   </ScrollViewer>
   <Grid x:Name="Progress" Grid.Row="1" Margin="44,0" MaxWidth="650" Visibility="Collapsed">
    <StackPanel VerticalAlignment="Center">
-    <Image Source="{StaticResource Brand}" Height="55" Width="55" HorizontalAlignment="Left" Margin="0,0,0,20"/>
+    <Image x:Name="ProgressBrand" Height="55" Width="55" HorizontalAlignment="Left" Margin="0,0,0,20"/>
     <TextBlock x:Name="Stage" Style="{StaticResource Heading}" Text="Finding screenshots"/>
     <TextBlock x:Name="CurrentFile" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,10,0,27"/>
     <Grid Height="10">
@@ -419,7 +408,7 @@
   <Grid x:Name="About" Grid.Row="1" Margin="32,8,32,4" Visibility="Collapsed" Background="#19181F">
    <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition/><RowDefinition Height="60"/></Grid.RowDefinitions>
    <StackPanel><TextBlock Style="{StaticResource Heading}" Text="Screenshot File Organizer"/>
-    <TextBlock Foreground="{StaticResource Muted}" Margin="0,4,0,0" Text="Version 3.0.3   ·   Convergence Development"/></StackPanel>
+    <TextBlock Foreground="{StaticResource Muted}" Margin="0,4,0,0" Text="Version 3.0.4   ·   Convergence Development"/></StackPanel>
    <Border Grid.Row="1" CornerRadius="12" Background="#24232C" BorderBrush="#413D4A" BorderThickness="1" Padding="18">
     <ScrollViewer x:Name="CreditsScroll" VerticalScrollBarVisibility="Auto">
      <StackPanel Margin="0,0,12,0">
@@ -432,14 +421,6 @@
    </Border>
    <Button Grid.Row="2" Content="Back" x:Name="AboutBack" Style="{StaticResource Primary}" Width="124" Height="44" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
   </Grid>
-  </Grid>
-  <Grid x:Name="Splash" Grid.RowSpan="2" Background="#19181F">
-   <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-    <Image Width="106" Height="106" Source="{StaticResource Brand}" RenderTransformOrigin=".5,.5">
-     <Image.RenderTransform><ScaleTransform x:Name="Pop"/></Image.RenderTransform>
-    </Image>
-    <TextBlock Text="Convergence Development" FontFamily="Segoe UI Semibold" FontSize="24" Margin="0,21,0,0" HorizontalAlignment="Center"/>
-   </StackPanel>
   </Grid>
  </Grid>
  </Border>

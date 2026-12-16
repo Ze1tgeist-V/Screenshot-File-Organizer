@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.4](docs/releases/3.0.4.md) · December 16, 2026
+
+* The Convergence logo and loading dots animate while the main window opens. Removed the fixed startup wait.
+* The loading card respects the Windows animation setting and can be dismissed with a click.
+* An unavailable Windows profile path can no longer produce a relative folder suggestion.
+
 ## [3.0.3](docs/releases/3.0.3.md) · December 16, 2026
 
 * Renamed the app to Screenshot File Organizer and the executable to `ScreenshotFileOrganizer.exe`.

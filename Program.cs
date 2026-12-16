@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Interop;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -19,19 +18,24 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Convergence Development")]
 [assembly: AssemblyProduct("Screenshot File Organizer")]
 [assembly: AssemblyCopyright("© 2026 Convergence Development")]
-[assembly: AssemblyVersion("3.0.3.0")]
-[assembly: AssemblyFileVersion("3.0.3.0")]
+[assembly: AssemblyVersion("3.0.4.0")]
+[assembly: AssemblyFileVersion("3.0.4.0")]
 
 namespace Organizer {
     static class Program {
         [STAThread] static void Main() {
             try {
                 AppContext.SetSwitch("Switch.System.Windows.DoNotScaleForDpiChanges",false);
-                var app=new Application();
-                var ui=new Controller(true);
-                var args=Environment.GetCommandLineArgs();
-                if(args.Length==3 && args[1]=="--folder" && Directory.Exists(args[2]))ui.OpenFolder(args[2]);
-                app.Run(ui.Window);
+                var app=new Application {ShutdownMode=ShutdownMode.OnMainWindowClose};
+                var startup=new Startup();
+                try {
+                    var ui=new Controller();
+                    app.MainWindow=ui.Window;
+                    var args=Environment.GetCommandLineArgs();
+                    if(args.Length==3 && args[1]=="--folder" && Directory.Exists(args[2]))ui.OpenFolder(args[2]);
+                    startup.UntilReady(ui.Window);
+                    app.Run(ui.Window);
+                } finally {startup.Finish();}
             } catch(Exception ex) {
                 MessageBox.Show(ex.GetBaseException().Message,"Screenshot File Organizer",MessageBoxButton.OK,MessageBoxImage.Error);
             }
@@ -57,7 +61,6 @@ namespace Organizer {
         readonly bool[] dates=new bool[3];
         readonly int[] naming=new int[3], grouping=new int[3];
         string screen;
-        readonly DispatcherTimer splashTimer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(960)};
         readonly DispatcherTimer ticker=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(100)};
         volatile Step latest;
         int lastPercent;
@@ -87,8 +90,9 @@ namespace Organizer {
             rows[4].Height=new GridLength(compact?32:49);
             Get<Grid>("Body").RowDefinitions[2].Height=new GridLength(compact?50:59);
         }
-        public Controller(bool animate) {
+        public Controller() {
             using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Main.xaml")) Window=(Window)XamlReader.Load(s);
+            Get<Image>("FooterBrand").Source=Get<Image>("ProgressBrand").Source=Brand.Icon();
             var initial=OpeningSize(SystemParameters.WorkArea);
             Window.Height=initial.Height;
             Window.Width=initial.Width;
@@ -167,7 +171,6 @@ namespace Organizer {
                 ValidateSelection();
             };
             Window.PreviewKeyDown+=(o,e)=>{
-                if(Get<Grid>("Splash").Visibility==Visibility.Visible){HideSplash();e.Handled=true;return;}
                 if(e.Key!=Key.Escape || Get<ComboBox>("Grouping").IsDropDownOpen || Get<ComboBox>("Naming").IsDropDownOpen || Get<ComboBox>("Filter").IsDropDownOpen)return;
                 if(screen=="Progress") Cancel();
                 else if(screen=="About") Page(priorPage);
@@ -177,37 +180,6 @@ namespace Organizer {
             };
             ticker.Tick+=delegate{PaintProgress();};
             Home();
-            if(animate) {
-                // Some minimized or remote sessions do not deliver a rendered
-                // frame or an animation completion. Keep startup time bounded.
-                bool fading=false;
-                Window.SourceInitialized+=delegate{
-                    if(Get<Grid>("Splash").Visibility==Visibility.Visible)splashTimer.Start();
-                };
-                Window.Closed+=delegate{splashTimer.Stop();};
-                Window.ContentRendered+=delegate{
-                    if(Get<Grid>("Splash").Visibility!=Visibility.Visible)return;
-                    if(SystemParameters.ClientAreaAnimation) {
-                        var scale=new DoubleAnimation(.75,1,TimeSpan.FromMilliseconds(420)){EasingFunction=new CubicEase {EasingMode=EasingMode.EaseOut}};
-                        Get<ScaleTransform>("Pop").BeginAnimation(ScaleTransform.ScaleXProperty,scale);
-                        Get<ScaleTransform>("Pop").BeginAnimation(ScaleTransform.ScaleYProperty,scale);
-                    }
-                };
-                Get<Grid>("Splash").MouseDown+=delegate{HideSplash();};
-                splashTimer.Tick+=delegate{
-                    if(fading || !SystemParameters.ClientAreaAnimation){HideSplash();return;}
-                    fading=true;
-                    splashTimer.Interval=TimeSpan.FromMilliseconds(300);
-                    var fade=new DoubleAnimation(0,TimeSpan.FromMilliseconds(190));
-                    fade.Completed+=delegate{HideSplash();};
-                    Get<Grid>("Splash").BeginAnimation(UIElement.OpacityProperty,fade);
-                };
-            } else HideSplash();
-        }
-        internal void HideSplash(){
-            splashTimer.Stop();
-            Get<Grid>("Splash").Visibility=Visibility.Collapsed;
-            Get<ScrollViewer>("Home").IsEnabled=true;
         }
         void Open(string path) {
             try{Process.Start(new ProcessStartInfo(path){UseShellExecute=true});}
@@ -230,7 +202,6 @@ namespace Organizer {
             Get<ListBox>("Proposals").ItemsSource=null;
             Get<ListBox>("Results").ItemsSource=null;
             Page("Home");
-            Get<ScrollViewer>("Home").IsEnabled=Get<Grid>("Splash").Visibility!=Visibility.Visible;
             Refresh();
         }
         void Switch(Profile next) {

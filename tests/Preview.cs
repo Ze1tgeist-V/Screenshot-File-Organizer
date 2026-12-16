@@ -151,9 +151,98 @@ class Preview {
         Assert(System.Windows.Automation.AutomationProperties.GetItemStatus(pin)==(ui.Window.Topmost?"On":"Off"),"pin accessibility state");
         Assert((ui.Get<RotateTransform>("PinAngle").Angle==0)==ui.Window.Topmost,"pin direction");
     }
+    static RenderTargetBitmap StartupFrame(StartupCard card){
+        int w=(int)card.Width,h=(int)card.Height;
+        card.Measure(new Size(w,h));
+        card.Arrange(new Rect(0,0,w,h));
+        card.UpdateLayout();
+        var frame=new RenderTargetBitmap(w,h,96,96,PixelFormats.Pbgra32);
+        frame.Render(card);
+        return frame;
+    }
+    static byte[] ReadFrame(BitmapSource b){
+        var data=new byte[b.PixelWidth*b.PixelHeight*4];
+        b.CopyPixels(data,b.PixelWidth*4,0);
+        return data;
+    }
+    static void RenderStartup(){
+        var card=new StartupCard();
+        var still=StartupFrame(card);
+        var pixels=ReadFrame(still);
+        Assert(pixels.SequenceEqual(ReadFrame(StartupFrame(card))),"static artwork for reduced motion");
+        var png=new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(still));
+        using(var stream=File.Create(Path.Combine(dir,"Splash.png")))png.Save(stream);
+        card.SetTime(.61);
+        var motion=ReadFrame(StartupFrame(card));
+        int stride=still.PixelWidth*4;
+        Assert(!pixels.Take(stride*125).SequenceEqual(motion.Take(stride*125)),"logo moves");
+        Assert(!pixels.Skip(stride*170).SequenceEqual(motion.Skip(stride*170)),"loading dots move");
+        Assert(pixels.Skip(stride*130).Take(stride*35).SequenceEqual(motion.Skip(stride*130).Take(stride*35)),"wordmark stays still");
+        Console.WriteLine("Animated logo, loading dots and reduced motion passed.");
+        SaveLoop(card,still);
+    }
+    // Use the actual motion code for the guide. No GIF is shipped inside the EXE.
+    static void SaveLoop(StartupCard card,BitmapSource still){
+        const int frames=48,delay=5; // 2.4 seconds at 20 frames per second
+        var palette=new BitmapPalette(still,256);
+        var gif=new GifBitmapEncoder();
+        byte[] corner=new byte[1];
+        for(int n=0;n<frames;n++){
+            card.SetTime(n*delay/100.0);
+            var frame=new FormatConvertedBitmap(StartupFrame(card),PixelFormats.Indexed8,palette,0);
+            if(n==0)frame.CopyPixels(new Int32Rect(0,0,1,1),corner,1,0);
+            gif.Frames.Add(BitmapFrame.Create(frame));
+        }
+        byte[] bytes;
+        using(var stream=new MemoryStream()){gif.Save(stream);bytes=stream.ToArray();}
+        // WPF can omit the frame timing. Copy its palettes and compressed pixels
+        // unchanged, adding an explicit delay and a transparent corner per frame.
+        int pos=13+PaletteBytes(bytes[10]);
+        var file=Path.Combine(dir,"Startup.gif");
+        int count=0;
+        using(var writer=new BinaryWriter(File.Create(file))){
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("GIF89a"));
+            writer.Write(bytes,6,pos-6);
+            writer.Write(new byte[]{0x21,0xff,11});
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("NETSCAPE2.0"));
+            writer.Write(new byte[]{3,1,0,0,0});
+            while(bytes[pos]!=0x3b){
+                int at=pos;
+                bool image=bytes[at]==0x2c;
+                Assert(image || bytes[at]==0x21,"valid GIF block");
+                pos+=image ? 11+PaletteBytes(bytes[at+9]) : 2;
+                while(bytes[pos]!=0)pos+=bytes[pos]+1;
+                pos++;
+                if(!image)continue;
+                writer.Write(new byte[]{0x21,0xf9,4,5,delay,0,corner[0],0});
+                writer.Write(bytes,at,pos-at);
+                count++;
+            }
+            writer.Write((byte)0x3b);
+        }
+        using(var input=File.OpenRead(file)){
+            var decoded=new GifBitmapDecoder(input,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
+            Assert(count==frames && decoded.Frames.Count==frames,"complete animation loop");
+            Console.WriteLine("Startup preview verified: {0} frames, {1} bytes",frames,input.Length);
+        }
+    }
+    static int PaletteBytes(byte flags){
+        return (flags&128)==0 ? 0 : 3*(2<<(flags&7));
+    }
     static async Task Test(bool gallery) {
         Local.Dir=Path.Combine(test,".state");
-        ui=new Controller(true);
+        var clock=System.Diagnostics.Stopwatch.StartNew();
+        var startup=new Startup(true);
+        ui=new Controller();
+        Console.WriteLine("Controller constructed at {0} ms, startup ticks {1}",clock.ElapsedMilliseconds,startup.Frames);
+        if(gallery){
+            // Hold the main dispatcher busy here only. The loading window must
+            // continue to update on its independent dispatcher.
+            for(int n=0;n<120 && startup.Frames<4 && startup.Running;n++)System.Threading.Thread.Sleep(25);
+            Assert(startup.Frames>=4 && startup.Running,"startup clock runs while the main UI is occupied");
+        }
+        startup.UntilReady(ui.Window);
         // Remote desktops can disable smoothing for text in an offscreen render.
         TextOptions.SetTextRenderingMode(ui.Window,TextRenderingMode.Grayscale);
         ui.Window.Opacity=0;
@@ -162,10 +251,18 @@ class Preview {
         ui.Window.Show();
         var folder=ui.Get<TextBox>("Folder");
         folder.Text=@"C:\Users\Alex\Pictures\Screenshots";
-        Render("Splash");
-        for(int n=0;n<40 && ui.Get<Grid>("Splash").Visibility==Visibility.Visible;n++)await Task.Delay(100);
+        Assert(ui.Get<ScrollViewer>("Home").IsEnabled,"no startup delay on the home controls");
+        Console.WriteLine("Home enabled at {0} ms, startup ticks {1}",clock.ElapsedMilliseconds,startup.Frames);
+        for(int n=0;n<80 && startup.Running;n++)await Task.Delay(25);
+        Assert(!startup.Running,"loading dispatcher released after the main window is ready");
+        Console.WriteLine("Startup finished at {0} ms",clock.ElapsedMilliseconds);
         ui.Window.UpdateLayout();
-        Assert(ui.Get<Grid>("Splash").Visibility==Visibility.Collapsed && ui.Get<ScrollViewer>("Home").IsEnabled,"automatic startup");
+        if(gallery){
+            var canceled=new Startup(true);canceled.Finish();canceled.Finish();
+            for(int n=0;n<80 && canceled.Running;n++)await Task.Delay(25);
+            Assert(!canceled.Running,"safe early finish");
+            RenderStartup();
+        }
         var includeDate=ui.Get<CheckBox>("IncludeDate");
         Assert(ui.Window.Topmost,"always on top at startup");
         const string product="Screenshot File Organizer";

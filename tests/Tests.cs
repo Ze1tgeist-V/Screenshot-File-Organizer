@@ -76,6 +76,15 @@ partial class Tests {
             ExplorerMenu.OwnsCaption("Open in Convergence File Organizer") &&
             !ExplorerMenu.OwnsCaption("Open in another app"),"keep control of previous Explorer shortcuts");
         Check(Labels.Classify("Screenshot File Organizer","Downloads\nSettings")=="Organizer","recognize the current organizer heading");
+        var account=Directory.CreateDirectory(Path.Combine(root,"Profile test")).FullName;
+        var pictures=Directory.CreateDirectory(Path.Combine(account,"Moved pictures")).FullName;
+        var shots=Directory.CreateDirectory(Path.Combine(pictures,"Screenshots")).FullName;
+        var downloads=Directory.CreateDirectory(Path.Combine(account,"Downloads")).FullName;
+        Check(Profiles.Fallback(Profile.Screenshots,pictures)==shots,"use the account's Pictures location");
+        Check(Profiles.Fallback(Profile.Downloads,account)==downloads,"use the active profile's Downloads");
+        Check(Profiles.Fallback(Profile.Screenshots,"")=="" && Profiles.Fallback(Profile.Downloads,".")=="" &&
+            Profiles.Fallback(Profile.Downloads,pictures)=="","missing profile never uses a relative or absent folder");
+        Check(Profiles.Default(Profile.Documents)==Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"use Windows Documents");
         var modified=new DateTime(2025,1,2,13,37,0);
         var expected=new DateTime(2026,12,16,8,9,10);
         Check(Names.Date("Screenshot 2026-12-16 08-09-10.png",null,modified)==expected,"clock is not a date");

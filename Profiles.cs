@@ -65,8 +65,14 @@ namespace Organizer {
             try{
                 if(SHGetKnownFolderPath(ref id,0,IntPtr.Zero,out path)==0)return Marshal.PtrToStringUni(path);
             }finally{if(path!=IntPtr.Zero) Marshal.FreeCoTaskMem(path);}
-            string guess=type==Profile.Downloads?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Downloads"):
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),"Screenshots");
+            var parent=Environment.GetFolderPath(type==Profile.Downloads?
+                Environment.SpecialFolder.UserProfile:Environment.SpecialFolder.MyPictures);
+            return Fallback(type,parent);
+        }
+        internal static string Fallback(Profile type,string parent){
+            // An empty Windows profile path must never resolve relative to the EXE.
+            if(String.IsNullOrWhiteSpace(parent) || !Path.IsPathRooted(parent))return "";
+            string guess=Path.Combine(parent,type==Profile.Downloads?"Downloads":"Screenshots");
             return Directory.Exists(guess)?guess:"";
         }
     }

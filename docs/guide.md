@@ -4,6 +4,20 @@
 
 Open the executable, choose a mode, then use the suggested folder, browse, paste a path or drop a folder. Only Auto name starts checked. Include subfolders, Include date and Organize by start unchecked. The app remembers each mode's settings until you close it.
 
+The Convergence logo appears while the window opens. [Preview the animation](images/startup.gif). Clicking the logo dismisses the loading card. If Windows animations are off, the logo and loading dots stay still. PE-Core starts only when an image scan needs it.
+
+### Suggested folders
+
+| Mode | Starting folder |
+| --- | --- |
+| Screenshots | The Windows Screenshots folder, usually inside Pictures. |
+| Downloads | The Windows Downloads folder, usually inside your user profile. |
+| Documents | The Windows Documents folder. |
+
+Windows supplies these paths for the signed-in account, including locations it has redirected. If a folder is missing, choose **Browse** or paste the location. If a game or capture tool saves images elsewhere, choose its folder. Opening a folder through the optional Explorer shortcut uses that folder instead.
+
+### Window controls
+
 The window opens pinned above other apps. Click the upright pin in the top left to unpin the window for this session. The pin tilts when off. Click it again to keep the window on top. Drag the edges or maximize to enlarge the controls. On a short display, the header folds into the title bar. If the controls still do not fit, scroll down to reach Run.
 
 ## Modes

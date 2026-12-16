@@ -35,7 +35,7 @@ The build checks both bundled model hashes, renders the Windows icon at nine siz
 | --- | --- |
 | `.\build.ps1 -Test` | Runs the core suite on disposable files. Requires Windows ML, English OCR, stable file IDs and Windows PDF support. |
 | `.\build.ps1 -QuickTest` | Checks dates, labels, folders, duplicates, file replacement, undo and privacy flags without requiring OCR. |
-| `.\build.ps1 -Gallery` | Checks the pin and title bar across window sizes and renders the home and comparison screens with generated fixtures. Only Home, Selected and Differences are used in the documentation. |
+| `.\build.ps1 -Gallery` | Checks the pin and title bar across window sizes and renders the home and comparison screens with generated fixtures. Also exercises startup while the main dispatcher is busy and renders the loading card with and without motion. |
 | `.\build.ps1 -Preview` | Exercises a hidden Windows desktop interface. Renders PNG previews to the sibling bin folder and runs a short folder-watching test. |
 | `.\build.ps1 -RecycleTest` | Optional integration test. Creates its own pair of text files and asks Windows to recycle the copy only. A successful local run leaves a disposable sample in the Recycle Bin. Only on a GitHub-hosted runner does this test also restore its sample and test an empty folder. |
 
@@ -47,7 +47,7 @@ The [Release checks workflow](../.github/workflows/verify.yml) can also be run m
 
 | Area | Files |
 | --- | --- |
-| Window and interaction | [Main.xaml](../Main.xaml), [Program.cs](../Program.cs), [Tools.cs](../Tools.cs), [Advanced.cs](../Advanced.cs) |
+| Window and interaction | [Startup.cs](../Startup.cs), [Main.xaml](../Main.xaml), [Program.cs](../Program.cs), [Tools.cs](../Tools.cs), [Advanced.cs](../Advanced.cs) |
 | Discovery and file changes | [FolderScan.cs](../FolderScan.cs), [Profiles.cs](../Profiles.cs), [Batch.cs](../Batch.cs), [Options.cs](../Options.cs) |
 | Duplicate checks and search | [LibraryScan.cs](../LibraryScan.cs), [Compare.cs](../Compare.cs), [Search.cs](../Search.cs), [Recycle.cs](../Recycle.cs) |
 | Local state and automation | [Local.cs](../Local.cs), [Automation.cs](../Automation.cs) |
