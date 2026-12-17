@@ -46,5 +46,5 @@ The EXE is unsigned. [Verify your download](docs/windows.md#verify-a-download) b
 
 <p align="center">
   <a href="SUPPORT.md">Get help</a> · <a href="https://github.com/Ze1tgeist-V/Screenshot-File-Organizer/issues/new/choose">Report an issue</a> · <a href="docs/windows.md">Build from source</a><br>
-  <a href="https://convergence-development.com/">Convergence Development</a> · <a href="RIGHTS.md">Project rights</a> · <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a>
+  <a href="https://convergence-development.com/">Convergence Development</a> · <a href="LICENSE">Source code (Apache 2.0)</a> · <a href="RIGHTS.md">Branding and artwork</a> · <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a>
 </p>
